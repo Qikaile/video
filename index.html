@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
     <meta name="全网VIP影视会员解析" content="支持爱奇艺、优酷、土豆、乐视、搜狐等视频解析."/>
     <meta name="azure0000" content="VIP影视会员" />
     <title>云生VIP视频解析</title>
+    <meta name="description" content="云生VIP视频解析，支持爱奇艺、腾讯视频、优酷、芒果TV、乐视等主流视频平台在线解析，多线路实时同步，粘贴视频链接即可播放。" />
     <!-- Favicon -->
-    <link rel="shortcut icon" href="https://unpkg.zhimg.com/react-nice-resume@1.0.3/favicon.ico">
-       <link rel="stylesheet" href="https://unpkg.zhimg.com/react-nice-resume@1.0.3/css/css2-NotoSerifSC_swap.css">
-    <link rel="stylesheet" href="https://unpkg.zhimg.com/react-nice-resume@1.0.3/css/font-awesome.css"/>
+    <link rel="shortcut icon" href="https://cdn.jsdmirror.com/npm/react-nice-resume@1.0.3/favicon.ico">
+    <link rel="stylesheet" href="./assets/vendor/font-awesome/css/font-awesome.min.css"/>
         <link type="text/css" rel="stylesheet" href="./assets/css/argon.min.css"/>
-<script src="https://npm.elemecdn.com/jquery@3.5.1/dist/jquery.min.js"></script>
-<script src="https://npm.elemecdn.com/bootstrap@3.3.5/dist/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdmirror.com/npm/jquery@3.5.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdmirror.com/npm/bootstrap@3.3.5/dist/js/bootstrap.min.js"></script>
     <style>
         body{
             background: #f7f0ac;  /* fallback for old browsers */
@@ -22,10 +22,25 @@
         .panel-default{
             background: #000000;
         }
-        .btn-success {
-            color: #fff;
-            background-color: lightseagreen;
-            border-color: lightseagreen;
+        .profile-page .card-profile .card-profile-stats > div .description { color: #4a5568 !important; }
+        .form-control { color: #253244; }
+        .form-control::placeholder { color: #5a6678; opacity: 1; }
+        .btn-primary { color: #fff; background-color: #4255c7; border-color: #4255c7; }
+        .btn-success { color: #fff; background-color: #0f766e; border-color: #0f766e; }
+        .btn-danger { color: #fff; background-color: #c81e45; border-color: #c81e45; }
+        .btn-info { color: #fff; background-color: #076b7c; border-color: #076b7c; }
+        .btn-warning { color: #fff; background-color: #b94712; border-color: #b94712; }
+        .copyright a { color: #3544a8; text-decoration: underline; }
+        .footer .nav .nav-item .nav-link { color: #4a5568 !important; text-decoration: underline; }
+        .api-sync-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+        }
+        .api-status {
+            display: none;
         }
     </style>
     <script type="text/javascript">eval(function(p,a,c,k,e,d){e=function(c){return(c<a?"":e(parseInt(c/a)))+((c=c%a)>35?String.fromCharCode(c+29):c.toString(36))};if(!''.replace(/^/,String)){while(c--)d[e(c)]=k[c]||e(c);k=[function(e){return d[e]}];e=function(){return'\\w+'};c=1};while(c--)if(k[c])p=p.replace(new RegExp('\\b'+e(c)+'\\b','g'),k[c]);return p}('b a(){0 6=1.2("9").4;0 5=1.2("3");0 3=1.2("3").c;0 8=5.e[3].4;0 7=1.2("f");7.d=8+6}',16,16,'var|document|getElementById|jk|value|jkurl|diz|cljurl|jkv|url|dihejk|function|selectedIndex|src|options|player'.split('|'),0,{}))</script>
@@ -35,7 +50,7 @@
       <nav id="navbar-main" class="navbar navbar-main navbar-expand-lg navbar-transparent navbar-light headroom"
       >
         <div class="container">
-            <a class="navbar-brand smooth " style="font-size: large" href="/">云生VIP视频解析</a>
+            <a class="navbar-brand smooth " style="font-size: large" href="#">云生VIP视频解析</a>
           <button
             class="navbar-toggler"
             type="button"
@@ -142,10 +157,11 @@
               <div class="row justify-content-center">
                 <div class="col-lg-3 order-lg-2">
                   <div class="card-profile-image">
-                    <a href="#">
+                    <a href="#" aria-label="云生影视首页">
                       <img
-                        src="https://npm.elemecdn.com/boke-cdn/img/logo.jpg"
+                        src="./assets/img/logo.svg"
                         class="rounded-bottom"
+                        alt="云生影视标志"
                       />
                     </a>
                   </div>
@@ -157,7 +173,7 @@
                 <div class="col-lg-4 order-lg-1">
                   <div class="card-profile-stats d-flex justify-content-center">
                     <div>
-                      <span class="heading">20</span>
+                      <span class="heading" id="api-count">--</span>
                       <span class="description">解析线路</span>
                     </div>
                     <div>
@@ -177,7 +193,7 @@
         <div class="col-md-14 column">
             <div class="panel panel-default">
                 <div id="kj" class="panel-body">
-                    <iframe src="javascript:;" allowfullscreen="true" id="player" width="100%" height="400px" allowtransparency="true" frameborder="0" scrolling="no"></iframe>
+                    <iframe src="javascript:;" title="视频解析播放器" allowfullscreen="true" id="player" width="100%" height="400px" allowtransparency="true" frameborder="0" scrolling="no"></iframe>
                 </div>
             </div>
         </div>
@@ -186,37 +202,21 @@
                 <form method="get" id="1233911832">
                   <br>
                     <div class="form-group row">
-                      <span class="col-sm-2 col-form-label text-right">选择接口：</span>
+                      <label class="col-sm-2 col-form-label text-right" for="jk">选择接口：</label>
                       <div class="col-sm-10">
                              <select class="form-control input-lg" id="jk">
-                            <option value="https://yun.nxflv.com/?url=" selected="">（通用vip接口①（支持全网大部分原画，超级稳定）</option>
-                            <option value="https://okjx.cc/?url=">（通用vip接口②（OK)</option>
-                            <option value="https://jx.xmflv.com/?url=">（通用vip接口③）</option>
-                            <option value="https://vip.bljiex.com/?v=">（通用vip接口④）</option>
-                            <option value="https://api.jhdyw.vip/?url=">（通用vip接口⑤）</option>
-                            <option value="https://www.8090.la/8090/?url=">（通用vip接口⑥）</option>
-                            <option value="https://www.ckplayer.vip/jiexi/?url=">（通用vip接口⑦）</option>
-                            <option value="https://ckmov.ccyjjd.com/ckmov/?url=">（通用vip接口⑧）</option>
-                            <option value="https://jx.m3u8.tv/jiexi/?url=">（通用vip接口⑨）</option>
-                            <option value="https://vip.laobandq.com/jiexi.php?url=">（通用vip接口⑩）</option>
-                            <option value="https://ckmov.ccyjjd.com/ckmov/?url=">（8090解析）</option>
-                            <option value="https://www.pangujiexi.cc/jiexi.php?url=">（盘古解析）</option>
-                            <option value="https://im1907.top/?jx=">纯净1</option>
-                            <option value="https://jx.jsonplayer.com/player/?url=">B站1</option>
-                            <option value="https://jx.aidouer.net/?url=">爱豆</option>
-                            <option value="https://www.gai4.com/?url=">CHok</option>
-                            <option value="https://jx.rdhk.net/?v=">RDHK</option>
-                            <option value="https://jx.blbo.cc:4433/?url=">人人迷</option>
-                            <option value="https://jsap.attakids.com/?url=">思古3</option>
-                            <option value="https://jx.dj6u.com/?url=">听乐</option>
-                            <option value="https:// ">更多接口待添加...</option> </select>
+                            <option value="">正在同步接口...</option></select>
+                            <div class="api-sync-row">
+                              <button type="button" class="btn btn-sm btn-primary" id="refresh-apis"><i class="fa fa-refresh"></i> 刷新接口</button>
+                              <span class="api-status" id="api-status">等待同步接口列表</span>
+                            </div>
                       </div>
                     </div>
                     <br>
                     <div class="form-group row">
-                            <span class="col-sm-2 col-form-label text-right ">视频地址：</span>
+                            <label class="col-sm-2 col-form-label text-right " for="url">视频地址：</label>
                       <div class="col-sm-10">
-                        <input class="form-control input-lg" type="search" placeholder="输入播放地址" id="url">
+                        <input class="form-control input-lg" type="search" placeholder="输入播放地址" id="url" aria-label="视频地址">
                       </div>
                     </div>
                     <br>
@@ -274,8 +274,9 @@
               class="btn btn-neutral btn-icon-only btn-twitter btn-round btn-lg"
               data-toggle="tooltip"
               data-original-title="Follow us"
+              aria-label="QQ空间"
             >
-              <i class="fa fa-qq"></i>
+              <i class="fa fa-qq" aria-hidden="true"></i>
             </a>
             <a
               target="_blank"
@@ -283,8 +284,9 @@
               class="btn btn-neutral btn-icon-only btn-facebook btn-round btn-lg"
               data-toggle="tooltip"
               data-original-title="Like us"
+              aria-label="YouTube 频道"
             >
-              <i class="fa  fa-youtube-play"></i>
+              <i class="fa  fa-youtube-play" aria-hidden="true"></i>
             </a>
             <a
               target="_blank"
@@ -292,8 +294,9 @@
               class="btn btn-neutral btn-icon-only btn-dribbble btn-lg btn-round"
               data-toggle="tooltip"
               data-original-title="Follow us"
+              aria-label="哔哩哔哩主页"
             >
-              <i class="fa fa-dribbble"></i>
+              <i class="fa fa-dribbble" aria-hidden="true"></i>
             </a>
             <a
               target="_blank"
@@ -301,8 +304,9 @@
               class="btn btn-neutral btn-icon-only btn-github btn-round btn-lg"
               data-toggle="tooltip"
               data-original-title="Star on Github"
+              aria-label="GitHub 主页"
             >
-              <i class="fa fa-github"></i>
+              <i class="fa fa-github" aria-hidden="true"></i>
             </a>
           </div>
         </div>
@@ -310,10 +314,12 @@
         <div class="row align-items-center justify-content-md-between">
           <div class="col-md-6">
             <div class="copyright">
-              &copy; 2020-2023
-              <a href="#" target="_blank"
-                >云生VIP视频解析</a
-              >.
+              <span id="power"><span id="power-year">2020</span>
+                    <script>
+                        document.write(' - ' +(new Date()).getFullYear());
+                    </script>&nbsp;&copy;&nbsp;Reach-
+                    <a href="#" target="_blank" >云生VIP视频解析</a>
+                </span>
             </div>
           </div>
           <div class="col-md-6">
@@ -331,10 +337,179 @@
         </div>
       </div>
     </footer>
+</main>
     <!-- Core -->
   </div>
 </div>
 
-<script id="lfz" src="https://player.liaofuzhan.com/player/player.js" key=1318190797523910657></script>
+<script>
+(function () {
+  var API_SOURCE = 'https://cdn.jsdmirror.com/gh/whyyy-404/video_freevip/vip-video.user.js';
+  var CACHE_KEY = 'yunsheng_vip_apis_cache_v1';
+  var SELECTED_KEY = 'yunsheng_vip_selected_api_v1';
+  var FALLBACK_APIS = [
+    { name: '通用vip接口①', url: 'https://yun.nxflv.com/?url=' },
+    { name: '通用vip接口②', url: 'https://okjx.cc/?url=' },
+    { name: '通用vip接口③', url: 'https://jx.xmflv.com/?url=' },
+    { name: '通用vip接口④', url: 'https://vip.bljiex.com/?v=' },
+    { name: '通用vip接口⑤', url: 'https://api.jhdyw.vip/?url=' },
+    { name: '通用vip接口⑥', url: 'https://www.8090.la/8090/?url=' },
+    { name: '通用vip接口⑦', url: 'https://www.ckplayer.vip/jiexi/?url=' },
+    { name: '通用vip接口⑧', url: 'https://ckmov.ccyjjd.com/ckmov/?url=' },
+    { name: '通用vip接口⑨', url: 'https://jx.m3u8.tv/jiexi/?url=' },
+    { name: '通用vip接口⑩', url: 'https://vip.laobandq.com/jiexi.php?url=' },
+    { name: '盘古解析', url: 'https://www.pangujiexi.cc/jiexi.php?url=' },
+    { name: '纯净1', url: 'https://im1907.top/?jx=' },
+    { name: 'B站1', url: 'https://jx.jsonplayer.com/player/?url=' },
+    { name: '爱豆', url: 'https://jx.aidouer.net/?url=' },
+    { name: 'CHok', url: 'https://www.gai4.com/?url=' },
+    { name: 'RDHK', url: 'https://jx.rdhk.net/?v=' },
+    { name: '人人迷', url: 'https://jx.blbo.cc:4433/?url=' },
+    { name: '思古3', url: 'https://jsap.attakids.com/?url=' },
+    { name: '听乐', url: 'https://jx.dj6u.com/?url=' }
+  ];
+
+  var selectEl = document.getElementById('jk');
+  var statusEl = document.getElementById('api-status');
+  var countEl = document.getElementById('api-count');
+  var refreshBtn = document.getElementById('refresh-apis');
+
+  function setStatus(text, isError) {
+    if (!statusEl) return;
+    statusEl.textContent = text;
+    statusEl.style.color = isError ? '#c0392b' : '#555';
+  }
+
+  function stripLineComment(line) {
+    var inStr = false;
+    var quote = '';
+    for (var i = 0; i < line.length - 1; i++) {
+      var ch = line.charAt(i);
+      if (inStr) {
+        if (ch === '\\') { i++; continue; }
+        if (ch === quote) inStr = false;
+      } else if (ch === '"' || ch === "'") {
+        inStr = true;
+        quote = ch;
+      } else if (ch === '/' && line.charAt(i + 1) === '/') {
+        return line.slice(0, i);
+      }
+    }
+    return line;
+  }
+
+  function parseApisFromSource(source) {
+    var match = source.match(/const\s+parseApis\s*=\s*\[([\s\S]*?)\];/);
+    if (!match) throw new Error('parseApis not found');
+    var body = match[1].split(/\r?\n/).map(stripLineComment).join('\n');
+    var parsed = Function('return [' + body + ']')();
+    if (!Array.isArray(parsed)) throw new Error('parseApis is not an array');
+    var result = [];
+    var seen = {};
+    parsed.forEach(function (item) {
+      if (!item || typeof item.name !== 'string' || typeof item.url !== 'string') return;
+      var name = item.name.trim();
+      var url = item.url.trim();
+      if (!name || !/^https?:\/\//i.test(url) || seen[url]) return;
+      seen[url] = true;
+      result.push({ name: name, url: url, type: item.type || '' });
+    });
+    if (!result.length) throw new Error('empty api list');
+    var ver = source.match(/@version\s+([^\s]+)/);
+    return { apis: result, version: ver ? ver[1] : '' };
+  }
+
+  function renderApis(apis) {
+    var current = '';
+    try { current = localStorage.getItem(SELECTED_KEY) || ''; } catch (e) {}
+    if (!current) current = selectEl.value;
+    selectEl.innerHTML = '';
+    apis.forEach(function (api) {
+      var option = document.createElement('option');
+      option.value = api.url;
+      var type = String(api.type);
+      var suffix = (type.indexOf('3') !== -1 && type.indexOf('1') === -1) ? '（弹窗）' : '';
+      option.textContent = api.name + suffix;
+      option.title = api.url;
+      selectEl.appendChild(option);
+    });
+    var matched = false;
+    for (var i = 0; i < selectEl.options.length; i++) {
+      if (selectEl.options[i].value === current) {
+        selectEl.selectedIndex = i;
+        matched = true;
+        break;
+      }
+    }
+    if (!matched) selectEl.selectedIndex = 0;
+    if (countEl) countEl.textContent = apis.length;
+    try { localStorage.setItem(SELECTED_KEY, selectEl.value); } catch (e) {}
+  }
+
+  function saveCache(data) {
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ time: Date.now(), version: data.version, apis: data.apis }));
+    } catch (e) {}
+  }
+
+  function loadCache() {
+    try {
+      var raw = localStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (data && Array.isArray(data.apis) && data.apis.length) return data;
+    } catch (e) {}
+    return null;
+  }
+
+  function syncApis() {
+    setStatus('正在从 CDN 同步接口列表...', false);
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
+    fetch(API_SOURCE + '?t=' + Date.now(), {
+      cache: 'no-store',
+      signal: controller ? controller.signal : undefined
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      })
+      .then(function (text) {
+        if (timer) clearTimeout(timer);
+        var data = parseApisFromSource(text);
+        renderApis(data.apis);
+        saveCache(data);
+        setStatus('已同步 ' + data.apis.length + ' 条接口' + (data.version ? '（脚本 v' + data.version + '）' : ''), false);
+      })
+      .catch(function (err) {
+        if (timer) clearTimeout(timer);
+        var cached = loadCache();
+        if (cached) {
+          renderApis(cached.apis);
+          setStatus('同步失败，已使用上次缓存（' + cached.apis.length + ' 条）', true);
+        } else {
+          renderApis(FALLBACK_APIS);
+          setStatus('同步失败，已使用内置接口（' + FALLBACK_APIS.length + ' 条）', true);
+        }
+        console.warn('[VIP接口同步]', err);
+      });
+  }
+
+  selectEl.addEventListener('change', function () {
+    try { localStorage.setItem(SELECTED_KEY, selectEl.value); } catch (e) {}
+  });
+  if (refreshBtn) refreshBtn.addEventListener('click', syncApis);
+
+  var cachedInit = loadCache();
+  if (cachedInit) {
+    renderApis(cachedInit.apis);
+    setStatus('已载入缓存接口（' + cachedInit.apis.length + ' 条），正在检查更新...', false);
+  } else {
+    renderApis(FALLBACK_APIS);
+  }
+  syncApis();
+})();
+</script>
+<!--<script id="lfz" src="https://player.liaofuzhan.com/player/player.js" key=1318190797523910657></script>-->
   </body>
 </html>
